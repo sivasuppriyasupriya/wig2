@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snapchat-Style Wig Filter</title>
+
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-face-aframe.prod.js"></script>
+
+<style>
+.wig-menu {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 999;
+}
+.wig-menu button {
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- Wig selection buttons -->
+<div class="wig-menu">
+  <button onclick="selectWig('wig1')">Wig 1</button>
+  <button onclick="selectWig('wig2')">Wig 2</button>
+  <button onclick="selectWig('wig3')">Wig 3</button>
+  <button onclick="selectWig('wig4')">Wig 4</button>
+  <button onclick="selectWig('wig5')">Wig 5</button>
+</div>
+
+<script>
+// Switch visibility of wigs
+function selectWig(id){
+  document.querySelectorAll('.wig').forEach(w => w.setAttribute('visible', false));
+  document.querySelector("#" + id).setAttribute('visible', true);
+}
+</script>
+
+<a-scene 
+  mindar-face
+  embedded
+  color-space="sRGB"
+  renderer="colorManagement: true, physicallyCorrectLights"
+  vr-mode-ui="enabled:false"
+  device-orientation-permission-ui="enabled:true"
+>
+  <!-- Camera is required for MindAR -->
+  <a-camera></a-camera>
+
+  <!-- Head tracking anchor -->
+  <a-entity mindar-face-target="anchorIndex: 10">
+
+    <a-gltf-model id="wig1" class="wig" src="./model/w1.glb" scale="0.8 0.8 0.8" position="0 0.15 0" visible="true"></a-gltf-model>
+    <a-gltf-model id="wig2" class="wig" src="./model/wig2.glb" scale="0.8 0.8 0.8" position="0 0.15 0" visible="false"></a-gltf-model>
+    <a-gltf-model id="wig3" class="wig" src="./model/wig3.glb" scale="0.8 0.8 0.8" position="0 0.15 0" visible="false"></a-gltf-model>
+    <a-gltf-model id="wig4" class="wig" src="./model/wig4.glb" scale="0.8 0.8 0.8" position="0 0.15 0" visible="false"></a-gltf-model>
+    <a-gltf-model id="wig5" class="wig" src="./model/wig5.glb" scale="0.8 0.8 0.8" position="0 0.15 0" visible="false"></a-gltf-model>
+
+  </a-entity>
+</a-scene>
+
+</body>
+</html>
